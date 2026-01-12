@@ -81,3 +81,59 @@ export const createStore = async (payload: any): Promise<any> => {
 
   return data;
 };
+
+export const getAllProductStore = async (): Promise<any> => {
+  const url = `${API_BASE_URL}/product-store`;
+
+  const response = await apiFetch(url, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw data;
+  }
+
+  return data;
+};
+
+export const stockProductStore = async (payload: any): Promise<any> => {
+  const url = `${API_BASE_URL}/restock-product-store`;
+
+  const response = await apiFetch(url, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw data;
+  }
+
+  return data;
+};
+
+export const sellProductStore = async (payload: any): Promise<any> => {
+  const url = `${API_BASE_URL}/sell-product-store`;
+
+  const response = await apiFetch(url, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw data;
+  }
+
+  return data;
+};

@@ -5,9 +5,13 @@ import { useState } from 'react';
 import { BasicModal } from '../../components/common/modals/BasicModal';
 import { NewProductForm } from '../../components/common/modals/NewProduct';
 import { NewProductStoreForm } from '../../components/common/modals/NewProducStore';
+import { StockForm } from '../../components/common/modals/UpdateStock';
+import { SellForm } from '../../components/common/modals/UpdateSell';
 
 export function Dashboard() {
     const [showNewProductStore, setShowNewProductStore] = useState<boolean>(false);
+    const [showStockUpdate, setShowStockUpdate] = useState<boolean>(false);
+    const [showSell, setShowSell] = useState<boolean>(false);
     
     // Datos de ejemplo
     const statsData = [
@@ -73,6 +77,20 @@ export function Dashboard() {
                     <TiPlus />
                     Agregar Producto en local
                 </button>
+
+                <button
+                    onClick={() => setShowStockUpdate(true)}
+                    className="flex cursor-pointer px-3 items-center gap-1 py-1 font-bold text-white bg-primary rounded-sm hover:bg-[#BFC8F0] hover:text-primary transition-colors"
+                >
+                    Actualizacion de stock
+                </button>
+
+                <button
+                    onClick={() => setShowSell(true)}
+                    className="flex cursor-pointer px-3 items-center gap-1 py-1 font-bold text-white bg-primary rounded-sm hover:bg-[#BFC8F0] hover:text-primary transition-colors"
+                >
+                    Generar venta
+                </button>
             </div>
 
             {/* Stats Grid */}
@@ -112,6 +130,34 @@ export function Dashboard() {
                     <NewProductStoreForm
                         onSubmit={() => setShowNewProductStore(false)}
                         onCancel={() => setShowNewProductStore(false)}
+                    />
+                </BasicModal>
+            )}
+
+            {showStockUpdate && (
+                <BasicModal
+                    onClose={() => setShowStockUpdate(false)}
+                    mTitle={'Actualizar Stock'}
+                    sTitle={'Actualiza el stock de productos'}
+                    mWeight="max-w-6xl"
+                >
+                    <StockForm
+                        onSubmit={() => setShowStockUpdate(false)}
+                        onCancel={() => setShowStockUpdate(false)}
+                    />
+                </BasicModal>
+            )}
+
+            {showSell && (
+                <BasicModal
+                    onClose={() => setShowSell(false)}
+                    mTitle={'Generar venta'}
+                    sTitle={'Nueva venta de productos'}
+                    mWeight="max-w-6xl"
+                >
+                    <SellForm
+                        onSubmit={() => setShowStockUpdate(false)}
+                        onCancel={() => setShowStockUpdate(false)}
                     />
                 </BasicModal>
             )}
