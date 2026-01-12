@@ -1,64 +1,70 @@
 import { FiTrendingUp, FiShoppingCart, FiUsers, FiEye } from 'react-icons/fi';
-import { StatCard, RecentSales, SimpleChart } from '../../components/dashboard';
+import { StatCard } from '../../components/dashboard';
 import { TiPlus } from 'react-icons/ti';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BasicModal } from '../../components/common/modals/BasicModal';
-import { NewProductForm } from '../../components/common/modals/NewProduct';
 import { NewProductStoreForm } from '../../components/common/modals/NewProducStore';
 import { StockForm } from '../../components/common/modals/UpdateStock';
 import { SellForm } from '../../components/common/modals/UpdateSell';
+import { getAllProducts } from '../../services/product';
+import { getAllStores } from '../../services/store';
+import type { Store } from '../../models/Store';
 
 export function Dashboard() {
     const [showNewProductStore, setShowNewProductStore] = useState<boolean>(false);
     const [showStockUpdate, setShowStockUpdate] = useState<boolean>(false);
     const [showSell, setShowSell] = useState<boolean>(false);
-    
-    // Datos de ejemplo
+    const [products, setProducts] = useState<any[]>([]);
+    const [stores, setStores] = useState<Store[]>([]);
+
+    useEffect(() => {
+        fetchAllProducts()
+        fetchAllStores()
+    }, []);
+
+    const fetchAllProducts = async () => {
+        try {
+            getAllProducts()
+                .then((data: any) => {
+                    setProducts(data.data || []);
+                })
+                .catch((error) => {
+                    console.log("Ocurrió un error al obtener los productos:", error);
+                });
+        } catch (error) {
+            console.log("Ocurrió un error:", error);
+        }
+    };
+
+    const fetchAllStores = async () => {
+        try {
+          getAllStores()
+            .then((data: any) => {
+                setStores(data.data || []);
+            })
+            .catch((error) => {
+              console.log("Ocurrió un error al obtener los locales:", error);
+            });
+        } catch (error) {
+          console.log("Ocurrió un error:", error);
+        }
+      };
+
     const statsData = [
         {
-            title: 'Ingresos Totales',
-            value: '$12,450',
+            title: 'Productos Totales',
+            value: products?.length?.toString(),
             change: 12.5,
             icon: <FiTrendingUp className="text-xl" />,
             color: 'blue' as const,
         },
         {
-            title: 'Órdenes',
-            value: '384',
+            title: 'Locales Totales',
+            value: stores?.length?.toString(),
             change: 8.2,
             icon: <FiShoppingCart className="text-xl" />,
             color: 'green' as const,
-        },
-        {
-            title: 'Clientes',
-            value: '1,240',
-            change: 5.1,
-            icon: <FiUsers className="text-xl" />,
-            color: 'purple' as const,
-        },
-        {
-            title: 'Vistas',
-            value: '8,932',
-            change: 15.3,
-            icon: <FiEye className="text-xl" />,
-            color: 'orange' as const,
-        },
-    ];
-
-    const recentSalesData = [
-        { product: 'Laptop Pro 15', revenue: 1200, units: 2, trend: 12 },
-        { product: 'Mouse Inalámbrico', revenue: 180, units: 15, trend: -3 },
-        { product: 'Teclado Mecánico', revenue: 450, units: 9, trend: 8 },
-        { product: 'Monitor 4K', revenue: 800, units: 1, trend: 5 },
-        { product: 'USB-C Hub', revenue: 240, units: 8, trend: -2 },
-    ];
-
-    const chartData = [
-        { label: 'Enero', value: 85, maxValue: 100, color: 'bg-blue-500' },
-        { label: 'Febrero', value: 72, maxValue: 100, color: 'bg-blue-500' },
-        { label: 'Marzo', value: 95, maxValue: 100, color: 'bg-blue-500' },
-        { label: 'Abril', value: 68, maxValue: 100, color: 'bg-blue-500' },
-        { label: 'Mayo', value: 88, maxValue: 100, color: 'bg-blue-500' },
+        }
     ];
 
     return (
@@ -105,19 +111,6 @@ export function Dashboard() {
                         color={stat.color}
                     />
                 ))}
-            </div>
-
-            {/* Main Content */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Recent Sales - Takes 2 columns on large screens */}
-                <div className="lg:col-span-2">
-                    <RecentSales data={recentSalesData} />
-                </div>
-
-                {/* Chart - Takes 1 column */}
-                <div>
-                    <SimpleChart title="Rendimiento" data={chartData} />
-                </div>
             </div>
 
             {showNewProductStore && (
