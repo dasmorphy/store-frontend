@@ -156,8 +156,8 @@ export function Dashboard() {
                     mWeight="max-w-6xl"
                 >
                     <SellForm
-                        onSubmit={() => setShowStockUpdate(false)}
-                        onCancel={() => setShowStockUpdate(false)}
+                        onSubmit={() => setShowSell(false)}
+                        onCancel={() => setShowSell(false)}
                     />
                 </BasicModal>
             )}
