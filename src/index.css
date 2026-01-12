@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+.bg-primary {
+  background-color: #1E3A8A;
+}
+
+.bg-secondary {
+  background-color: #ff6f1d;
+}
+
+.border-b {
+  border-bottom-width: 1px;
+}
+
+.bg-opacity-50 {
+  --tw-bg-opacity: 0.5;
+}
