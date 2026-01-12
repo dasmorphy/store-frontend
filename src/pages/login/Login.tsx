@@ -12,7 +12,7 @@ export function LoginPage() {
             </div>
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">StoreManager</h1>
-          <p className="text-gray-600">Gestiona tu tienda de forma inteligente</p>
+          <p className="text-gray-600">Gestiona de tiendas</p>
         </div>
 
         {/* Card with Form */}
