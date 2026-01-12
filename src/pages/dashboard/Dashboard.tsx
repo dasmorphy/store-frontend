@@ -6,7 +6,7 @@ import { BasicModal } from '../../components/common/modals/BasicModal';
 import { NewProductStoreForm } from '../../components/common/modals/NewProducStore';
 import { StockForm } from '../../components/common/modals/UpdateStock';
 import { SellForm } from '../../components/common/modals/UpdateSell';
-import { getAllProducts } from '../../services/product';
+import { getAllProducts, getAllProductStore } from '../../services/product';
 import { getAllStores } from '../../services/store';
 import type { Store } from '../../models/Store';
 
@@ -16,10 +16,12 @@ export function Dashboard() {
     const [showSell, setShowSell] = useState<boolean>(false);
     const [products, setProducts] = useState<any[]>([]);
     const [stores, setStores] = useState<Store[]>([]);
+    const [productStores, setProductStores] = useState<any[]>([]);
 
     useEffect(() => {
         fetchAllProducts()
         fetchAllStores()
+        fetchAllProductsStores()
     }, []);
 
     const fetchAllProducts = async () => {
@@ -48,7 +50,28 @@ export function Dashboard() {
         } catch (error) {
           console.log("Ocurrió un error:", error);
         }
-      };
+    };
+
+    const fetchAllProductsStores = async () => {
+        try {
+          getAllProductStore()
+            .then((data: any) => {
+                setProductStores(data.data || []);
+            })
+            .catch((error) => {
+              console.log("Ocurrió un error al obtener los locales:", error);
+            });
+        } catch (error) {
+          console.log("Ocurrió un error:", error);
+        }
+    };
+
+    const getTotalStock = (items: any[]): number => {
+  return items.reduce((total, item) => {
+    return total + (item.stock || 0);
+  }, 0);
+};
+    const totalStock = getTotalStock(productStores);
 
     const statsData = [
         {
@@ -61,6 +84,13 @@ export function Dashboard() {
         {
             title: 'Locales Totales',
             value: stores?.length?.toString(),
+            change: 8.2,
+            icon: <FiShoppingCart className="text-xl" />,
+            color: 'green' as const,
+        },
+        {
+            title: 'Stock Totales',
+            value: totalStock?.toString(),
             change: 8.2,
             icon: <FiShoppingCart className="text-xl" />,
             color: 'green' as const,
